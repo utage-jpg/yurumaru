@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【公式】BRANDNAME｜あたらしいクッションソファ</title>
+
+<!-- Ysabeau SC / Ysabeau Infant（参考サイト実使用フォント） + Noto Sans JP（日本語代替） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau+SC:wght@300;400;500&family=Ysabeau+Infant:ital,wght@0,200;0,300;1,200&family=Noto+Sans+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<!-- Splide（参考サイト実使用スライダーライブラリ） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   デザイントークン（DOMから正確に抽出）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+  /* カラー */
+  --c-bg:           #D0CCC9;   /* rgb(208,204,201) body背景 */
+  --c-bg-dark:      #2e2b27;   /* フッター背景 */
+  --c-text:         #2F2B28;   /* rgb(47,43,40) メインテキスト */
+  --c-accent:       #D16732;   /* rgb(209,103,50) テラコッタアクセント */
+  --c-white:        #F5F2ED;   /* オフホワイト */
+  --c-text-muted:   rgba(47,43,40,0.55);
+  --c-border:       rgba(47,43,40,0.12);
+  --c-header-bg:    rgba(208,204,201,0.83); /* スクロール後ヘッダー */
+
+  /* フォント（実使用フォント） */
+  --font-en:        'Ysabeau SC', serif;
+  --font-en-body:   'Ysabeau Infant', serif;
+  --font-jp:        'Noto Sans JP', sans-serif; /* こぶりなゴシック代替 */
+
+  /* ブレークポイント（CSS変数として） */
+  --bp-tb:          1000px;
+  --bp-sp:          680px;
+
+  /* コンテナ */
+  --container-max:  1200px;
+  --container-mx:   112px;
+
+  /* アニメーション easing（実取得値） */
+  --ease-default:   cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-slider:    cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* お知らせバー高さ */
+  --announcement-bar-height: 52px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   @keyframes（実取得値をそのまま使用）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@keyframes header-slide-in {
+  0%   { transform: translate3d(0,-120%,0); opacity: 0; }
+  100% { transform: translateZ(0);          opacity: 1; }
+}
+@keyframes header-slide-out {
+  0%   { transform: translateZ(0);          opacity: 1; visibility: visible; }
+  99%  { transform: translate3d(0,-120%,0); opacity: 0; visibility: visible; }
+  100% { transform: translate3d(0,-120%,0); opacity: 0; visibility: hidden;  }
+}
+@keyframes bar-slide-in {
+  0%   { top: 0; }
+  100% { top: var(--announcement-bar-height); }
+}
+@keyframes bar-slide-out {
+  0%   { top: var(--announcement-bar-height); }
+  100% { top: 0; }
+}
+@keyframes loop-text {
+  0%   { transform: translate(0); }
+  100% { transform: translate(-33.3333%); }
+}
+@keyframes fadeIn {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0);   }
+}
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(32px); }
+  100% { opacity: 1; transform: translateY(0);    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-jp);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* スクロール出現アニメーション */
+.js-fade {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease-default), transform 0.6s var(--ease-default);
+}
+.js-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.js-fade.delay-1 { transition-delay: 0.1s; }
+.js-fade.delay-2 { transition-delay: 0.22s; }
+.js-fade.delay-3 { transition-delay: 0.36s; }
+.js-fade.delay-4 { transition-delay: 0.5s; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ANNOUNCEMENT BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-announcement-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: var(--announcement-bar-height);
+  background: var(--c-bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 24px;
+  transition: max-height 0.25s, padding 0.25s, opacity 0.25s;
+  overflow: hidden;
+}
+.p-announcement-bar__text {
+  color: var(--c-white);
+  font-family: var(--font-jp);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.p-announcement-bar__label {
+  font-size: 10px;
+  opacity: 0.6;
+  letter-spacing: 0.12em;
+}
+.p-announcement-bar__title {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.p-announcement-bar__badge {
+  background: var(--c-accent);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 4px 14px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.p-announcement-bar__date {
+  color: rgba(245,242,237,0.75);
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HEADER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-header {
+  position: fixed;
+  top: var(--announcement-bar-height);
+  left: 0; right: 0;
+  z-index: 100;
+  padding: 20px var(--container-mx);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: top 0.4s var(--ease-default), background 0.3s, backdrop-filter 0.3s;
+  animation: header-slide-in 0.8s var(--ease-default) both;
+}
+.p-header.is-scrolled {
+  background: var(--c-header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-border);
+}
+/* ヒーロー上では白文字 */
+.p-header.is-hero-mode .p-header__logo,
+.p-header.is-hero-mode .p-nav__link,
+.p-header.is-hero-mode .p-header__cart { color: var(--c-white); }
+
+.p-header__logo {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--c-text);
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.p-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.p-nav__sep {
+  width: 1px; height: 13px;
+  background: currentColor;
+  opacity: 0.25;
+}
+.p-nav__link {
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.96px; /* 実取得値 */
+  color: var(--c-text);
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease-default), opacity 0.2s;
+  opacity: 0.85;
+  line-height: 21.6px; /* 実取得値 */
+}
+.p-nav__link:hover { opacity: 1; }
+.p-header__cart {
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--c-text);
+  cursor: pointer;
+  transition: color 0.3s;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+}
+
+/* 仮背景（動画素材の代替） */
+.p-hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 75% at 65% 60%, rgba(180,110,60,0.7) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 55% at 28% 38%, rgba(210,175,130,0.45) 0%, transparent 60%),
+    linear-gradient(155deg, #b89870 0%, #8a6040 30%, #5a3820 65%, #2e1e0e 100%);
+  z-index: 0;
+}
+/* 商品シルエット（仮） */
+.p-hero__product {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-48%);
+  width: min(52vw, 680px);
+  height: min(52vw, 680px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 38% 32%, #e08a58 0%, #c46030 40%, #8a3a18 78%, #5a2208 100%);
+  z-index: 1;
+  box-shadow: 0 60px 120px rgba(0,0,0,0.45);
+  opacity: 0.9;
+}
+.p-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0.08) 0%,
+    rgba(0,0,0,0.22) 50%,
+    rgba(0,0,0,0.52) 100%);
+  z-index: 2;
+}
+.p-hero__placeholder-note {
+  position: absolute;
+  top: calc(var(--announcement-bar-height) + 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: rgba(0,0,0,0.35);
+  color: rgba(255,255,255,0.55);
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  white-space: nowrap;
+}
+
+/* ブランド名（大） */
+.p-hero__brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  z-index: 3;
+  width: 90%;
+  text-align: center;
+  animation: fadeInUp 1.2s var(--ease-default) 0.2s both;
+}
+.p-hero__brand-name {
+  font-family: var(--font-en);
+  font-size: clamp(56px, 11vw, 150px);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--c-white);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* キャッチコピー */
+.p-hero__copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: var(--c-white);
+  animation: fadeInUp 1.2s var(--ease-default) 0.5s both;
+}
+.p-hero__copy-jp {
+  font-family: var(--font-jp);
+  font-size: clamp(14px, 1.8vw, 19px);
+  font-weight: 200;
+  letter-spacing: 0.18em;
+  line-height: 2.1;
+}
+.p-hero__copy-en {
+  font-family: var(--font-en-body);
+  font-size: clamp(9px, 1.1vw, 12px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* CTAボタン */
+.p-hero__cta {
+  position: relative;
+  z-index: 3;
+  margin-top: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(245,242,237,0.55);
+  color: var(--c-white);
+  padding: 15px 44px;
+  border-radius: 50px;
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background 0.3s var(--ease-default), border-color 0.3s;
+  animation: fadeInUp 1.2s var(--ease-default) 0.8s both;
+}
+.p-hero__cta:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(245,242,237,0.85);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COLOR SLIDER（Splide使用）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-color-slider {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.p-color-slider__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #a07848 0%, #c8a870 50%, #987050 100%);
+}
+.p-color-slider__splide {
+  height: 100%;
+}
+.p-color-slider__splide .splide__track,
+.p-color-slider__splide .splide__list,
+.p-color-slider__splide .splide__slide {
+  height: 100%;
+}
+.p-color-slider__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 15vh;
+  gap: 20px;
+}
+.p-color-slider__blob {
+  width: clamp(120px, 20vw, 260px);
+  height: clamp(108px, 18vw, 234px);
+  border-radius: 50% 50% 48% 52% / 55% 55% 45% 45%;
+  box-shadow:
+    0 40px 70px rgba(0,0,0,0.35),
+    inset 0 -12px 32px rgba(0,0,0,0.22),
+    inset 12px 12px 32px rgba(255,255,255,0.22);
+  transition: transform 0.4s var(--ease-default);
+}
+.p-color-slider__item:hover .p-color-slider__blob {
+  transform: translateY(-14px);
+}
+/* カラーバリエーション */
+.blob--terracotta { background: radial-gradient(ellipse at 36% 32%, #e88558 0%, #c86030 48%, #8a3818 100%); }
+.blob--ivory      { background: radial-gradient(ellipse at 36% 32%, #f5f0e8 0%, #e0d5c0 48%, #b8a888 100%); }
+.blob--green      { background: radial-gradient(ellipse at 36% 32%, #8aaa78 0%, #5e7848 48%, #3c5028 100%); }
+.blob--blue       { background: radial-gradient(ellipse at 36% 32%, #98aec2 0%, #6e8ea8 48%, #486880 100%); }
+.blob--sand       { background: radial-gradient(ellipse at 36% 32%, #d4c4a8 0%, #b89e80 48%, #887250 100%); }
+
+.p-color-slider__name {
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-white);
+  margin-top: 8px;
+}
+.p-color-slider__label {
+  font-family: var(--font-en-body);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,242,237,0.55);
+}
+.p-color-slider__price {
+  text-align: center;
+}
+.p-color-slider__price-orig {
+  font-size: 12px;
+  color: rgba(245,242,237,0.5);
+  text-decoration: line-through;
+}
+.p-color-slider__price-sale {
+  font-size: 15px;
+  color: var(--c-accent);
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BRAND STORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-brand-story {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+}
+.p-brand-story__image {
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+/* 仮画像 */
+.p-brand-story__img-mock {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #c4a882 0%, #8b6040 35%, #5a3820 75%, #2e1e0e 100%);
+}
+.p-brand-story__img-mock::after {
+  content: '';
+  position: absolute;
+  bottom: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 38% 32%, #d88050 0%, #a05028 45%, #682810 80%);
+  box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+}
+.p-brand-story__img-note {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255,255,255,0.45);
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* ポラロイド風サブ画像 */
+.p-brand-story__polaroid {
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-3.5deg);
+  width: 190px;
+  z-index: 10;
+  background: #fff;
+  padding: 9px 9px 28px;
+  box-shadow: 0 20px 55px rgba(0,0,0,0.28);
+}
+.p-brand-story__polaroid-img {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #88a878, #5e7848);
+}
+
+.p-brand-story__content {
+  padding: 100px 80px 100px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.p-section-label {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin-bottom: 36px;
+}
+.p-brand-story__headline {
+  font-family: var(--font-jp);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 200;
+  line-height: 2.0;
+  letter-spacing: 0.18em;
+  color: var(--c-text);
+  margin-bottom: 44px;
+}
+.p-brand-story__body {
+  font-size: 14px;
+  line-height: 2.3;
+  color: var(--c-text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.p-brand-story__body strong {
+  color: var(--c-text);
+  font-weight: 400;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRODUCT（POINT 01〜03）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-product {
+  background: var(--c-bg);
+}
+.p-product__intro {
+  text-align: center;
+  padding: 90px 24px 80px;
+}
+.p-product__headline {
+  font-family: var(--font-jp);
+  font-size: clamp(26px, 3.8vw, 50px);
+  font-weight: 200;
+  line-height: 2.1;
+  letter-spacing: 0.22em;
+  color: var(--c-text);
+}
+.p-product__sub {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--c-text-muted);
+  margin-top: 22px;
+  letter-spacing: 0.06em;
+}
+
+/* Point block */
+.p-point {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 80px var(--container-mx);
+  gap: 0;
+}
+.p-point--reverse .p-point__left  { order: 3; }
+.p-point--reverse .p-point__image { order: 2; }
+.p-point--reverse .p-point__right { order: 1; }
+
+.p-point__image {
+  width: clamp(260px, 33vw, 480px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 28px 72px rgba(0,0,0,0.16);
+  transition: transform 0.6s var(--ease-default);
+}
+.p-point__image:hover { transform: translateY(-10px); }
+.p-point__img-mock {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.35);
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.p-point__img-mock--1 { background: linear-gradient(145deg, #d88050 0%, #a04e28 58%, #682810 100%); }
+.p-point__img-mock--2 { background: linear-gradient(145deg, #88aa78 0%, #5e7848 58%, #3c5028 100%); }
+.p-point__img-mock--3 { background: linear-gradient(145deg, #98aec2 0%, #6e8ea8 58%, #486880 100%); }
+
+.p-point__left, .p-point__right {
+  padding: 0 44px;
+}
+.p-point__left { text-align: right; }
+.p-point__right { text-align: left; }
+
+.p-point__vertical {
+  font-family: var(--font-jp);
+  font-size: clamp(18px, 2.6vw, 34px);
+  font-weight: 200;
+  writing-mode: vertical-rl;
+  line-height: 1.9;
+  letter-spacing: 0.22em;
+  color: var(--c-text);
+  white-space: nowrap;
+  display: inline-block;
+}
+.p-point__body {
+  font-size: 13px;
+  line-height: 2.3;
+  color: var(--c-text-muted);
+  letter-spacing: 0.05em;
+  margin-top: 22px;
+}
+.p-point__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--c-text);
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  color: var(--c-text);
+  margin-top: 28px;
+  transition: background 0.3s var(--ease-default), color 0.3s;
+}
+.p-point__cta:hover { background: var(--c-text); color: var(--c-white); }
+.p-point__badge {
+  text-align: center;
+  margin-top: 18px;
+}
+.p-point__badge-num {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+}
+.p-point__badge-en {
+  font-family: var(--font-en-body);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--c-text-muted);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FLOW（ご利用の流れ）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-flow {
+  padding: 100px var(--container-mx);
+  background: var(--c-bg);
+}
+.p-flow__title {
+  text-align: center;
+  font-family: var(--font-jp);
+  font-size: 26px;
+  font-weight: 200;
+  letter-spacing: 0.22em;
+  margin-bottom: 72px;
+}
+.p-flow__steps {
+  display: flex;
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.p-flow__steps::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px; right: 14px;
+  border-top: 1px dashed var(--c-border);
+  z-index: 0;
+}
+.p-flow__step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+.p-flow__dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  border: 2px solid var(--c-text);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-text);
+}
+.p-flow__step-title {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--c-text);
+  text-align: center;
+  margin-top: 18px;
+  font-weight: 400;
+}
+.p-flow__step-sub {
+  font-size: 11px;
+  color: var(--c-text-muted);
+  text-align: center;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  margin-top: 8px;
+  padding: 0 8px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COLOR FULLSCREEN（カラー選択）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-color-full {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  transition: background 0.8s var(--ease-default);
+}
+.p-color-full__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #a07848 0%, #c8a870 50%, #987050 100%);
+  transition: background 0.8s var(--ease-default);
+}
+.p-color-full__product {
+  position: absolute;
+  bottom: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(58vw, 720px);
+  height: min(58vw, 720px);
+  border-radius: 50%;
+  transition: background 0.8s var(--ease-default), transform 0.6s var(--ease-default);
+}
+.p-color-full__product.c--terracotta { background: radial-gradient(ellipse at 38% 32%, #e88558 0%, #c86030 48%, #8a3818 100%); }
+.p-color-full__product.c--ivory      { background: radial-gradient(ellipse at 38% 32%, #f5f0e8 0%, #e0d5c0 48%, #b8a888 100%); }
+.p-color-full__product.c--green      { background: radial-gradient(ellipse at 38% 32%, #8aaa78 0%, #5e7848 48%, #3c5028 100%); }
+.p-color-full__product.c--blue       { background: radial-gradient(ellipse at 38% 32%, #98aec2 0%, #6e8ea8 48%, #486880 100%); }
+.p-color-full__product.c--sand       { background: radial-gradient(ellipse at 38% 32%, #d4c4a8 0%, #b89e80 48%, #887250 100%); }
+
+.p-color-full__ui {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  text-align: center;
+  color: var(--c-white);
+}
+.p-color-full__label {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 20px;
+}
+.p-color-full__dots {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.p-color-full__dot {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.3s, transform 0.3s var(--ease-default);
+}
+.p-color-full__dot:hover,
+.p-color-full__dot.is-active {
+  border-color: rgba(255,255,255,0.8);
+  transform: scale(1.12);
+}
+.dot--terracotta { background: #c86030; }
+.dot--green      { background: #5e7848; }
+.dot--sand       { background: #b89e80; }
+.dot--blue       { background: #6e8ea8; }
+.dot--ivory      { background: #e0d5c0; }
+
+/* マーキー（loop-text: 実取得値） */
+.p-marquee {
+  position: absolute;
+  bottom: 56px;
+  left: 0; right: 0;
+  overflow: hidden;
+  z-index: 2;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.p-marquee__track {
+  display: flex;
+  white-space: nowrap;
+  /* loop-text: 3複製で-33.3333%移動 */
+  animation: loop-text 20s linear infinite;
+}
+.p-marquee__track span {
+  font-family: var(--font-en);
+  font-size: clamp(52px, 9vw, 110px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--c-white);
+  padding-right: 80px;
+  text-transform: uppercase;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-review {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: var(--c-bg);
+  min-height: 560px;
+}
+.p-review__left {
+  padding: 80px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--c-border);
+}
+.p-review__vertical {
+  font-family: var(--font-jp);
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 200;
+  writing-mode: vertical-rl;
+  line-height: 2.0;
+  letter-spacing: 0.22em;
+  color: var(--c-text);
+}
+.p-review__list {
+  padding: 36px 60px;
+}
+.p-review__item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 22px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.p-review__thumb {
+  width: 96px; height: 76px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.p-review__thumb-img {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.3);
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.p-review__thumb-img--1 { background: linear-gradient(135deg, #c4a882, #8b6040); }
+.p-review__thumb-img--2 { background: linear-gradient(135deg, #88aa78, #5e7848); }
+.p-review__thumb-img--3 { background: linear-gradient(135deg, #d4c4a8, #b89e80); }
+.p-review__stars { color: #e8a030; font-size: 13px; letter-spacing: 2.5px; margin-bottom: 8px; }
+.p-review__title { font-size: 15px; font-weight: 400; letter-spacing: 0.06em; margin-bottom: 10px; }
+.p-review__body { font-size: 13px; line-height: 2.0; color: var(--c-text-muted); letter-spacing: 0.05em; }
+.p-review__meta {
+  font-family: var(--font-en);
+  font-size: 11px;
+  color: var(--c-text-muted);
+  letter-spacing: 0.1em;
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.p-review__meta-sep { opacity: 0.4; }
+.p-review__pr {
+  font-size: 10px;
+  border: 1px solid var(--c-border);
+  padding: 2px 9px;
+  color: var(--c-text-muted);
+  letter-spacing: 0.1em;
+  align-self: flex-start;
+  flex-shrink: 0;
+  font-family: var(--font-en);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BRAND MOVIE（パネル）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.p-movie {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 480px;
+}
+.p-movie__panel {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.p-movie__panel-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--ease-default);
+}
+.p-movie__panel:hover .p-movie__panel-bg { transform: scale(1.04); }
+.p-movie__panel-bg--1 { background: linear-gradient(145deg, #c4a882 0%, #8b6040 100%); }
+.p-movie__panel-bg--2 { background: linear-gradient(145deg, #d88050 0%, #a04e28 58%, #682810 100%); }
+.p-movie__panel-bg--3 { background: linear-gradient(145deg, #98aec2 0%, #6e8ea8 58%, #486880 100%); }
+.p-movie__panel-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+}
+.p-movie__panel-overlay--center {
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+.p-movie__caption {
+  font-family: var(--font-jp);
+  color: var(--c-white);
+  font-size: 16px;
+  font-weight: 200;
+  letter-spacing: 0.12em;
+  line-height: 1.9;
+}
+.p-movie__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(245,242,237,0.6);
+  color: var(--c-white);
+  padding: 11px 26px;
+  border-radius: 50px;
+  font-family: var(--font-jp);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.3s var(--ease-default);
+}
+.p-movie__btn:hover { background: rgba(255,255,255,0.15); }
+.p-movie__play {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.p-movie__play::after {
+  content: '';
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid rgba(255,255,255,0.8);
+  margin-left: 4px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER（dark）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer {
+  background: var(--c-bg-dark);
+  color: var(--c-white);
+  padding: 80px var(--container-mx) 40px;
+}
+.p-footer__story {
+  text-align: center;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(245,242,237,0.1);
+}
+.p-footer__headline {
+  font-family: var(--font-jp);
+  font-size: clamp(20px, 2.8vw, 34px);
+  font-weight: 200;
+  line-height: 2.1;
+  letter-spacing: 0.18em;
+  opacity: 0.88;
+}
+.p-footer__sub {
+  font-family: var(--font-en-body);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  opacity: 0.45;
+  text-transform: uppercase;
+  line-height: 2;
+  margin-top: 14px;
+  font-style: italic;
+}
+.p-footer__colors {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 36px 0;
+}
+.p-footer__color-blob {
+  width: 44px; height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+}
+.p-footer__main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 50px 0 28px;
+  gap: 40px;
+}
+.p-footer__nav { display: flex; flex-direction: column; gap: 15px; }
+.p-footer__nav a {
+  font-family: var(--font-en);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245,242,237,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.p-footer__nav a:hover { color: var(--c-white); }
+.p-footer__logo-big {
+  font-family: var(--font-en);
+  font-size: clamp(44px, 8.5vw, 110px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: rgba(245,242,237,0.1);
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.p-footer__legal { display: flex; flex-direction: column; gap: 15px; align-items: flex-end; }
+.p-footer__legal a { font-size: 11px; color: rgba(245,242,237,0.45); letter-spacing: 0.08em; transition: color 0.2s; }
+.p-footer__legal a:hover { color: rgba(245,242,237,0.8); }
+.p-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid rgba(245,242,237,0.08);
+}
+.p-footer__sns { display: flex; gap: 12px; align-items: center; }
+.p-footer__sns-label {
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  opacity: 0.45;
+  margin-right: 4px;
+}
+.p-footer__sns-link {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(245,242,237,0.22);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,242,237,0.55);
+  font-family: var(--font-en);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.p-footer__sns-link:hover { border-color: rgba(245,242,237,0.6); color: var(--c-white); }
+.p-footer__copy {
+  font-family: var(--font-en);
+  font-size: 10px;
+  opacity: 0.35;
+  letter-spacing: 0.14em;
+}
+.p-footer__divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: rgba(245,242,237,0.18);
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 20px 0;
+}
+.p-footer__divider::before, .p-footer__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(245,242,237,0.1);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@media (max-width: 1000px) { /* --bp-tb */
+  .p-header { padding: 18px 40px; }
+  .p-point { padding: 70px 40px; }
+  .p-flow { padding: 80px 40px; }
+  footer { padding: 60px 40px 32px; }
+}
+@media (max-width: 680px) { /* --bp-sp */
+  :root { --container-mx: 20px; }
+  .p-announcement-bar { gap: 12px; flex-wrap: wrap; height: auto; padding: 10px 16px; }
+  .p-header { padding: 14px 20px; }
+  .p-nav { display: none; }
+  .p-brand-story { grid-template-columns: 1fr; }
+  .p-brand-story__image { min-height: 320px; }
+  .p-brand-story__polaroid { display: none; }
+  .p-brand-story__content { padding: 48px 24px; }
+  .p-point {
+    grid-template-columns: 1fr;
+    padding: 48px 20px;
+    gap: 32px;
+  }
+  .p-point--reverse .p-point__left  { order: unset; }
+  .p-point--reverse .p-point__image { order: unset; }
+  .p-point--reverse .p-point__right { order: unset; }
+  .p-point__vertical { writing-mode: horizontal-tb; font-size: 22px; }
+  .p-point__image { width: 78vw; margin: 0 auto; }
+  .p-point__left, .p-point__right { text-align: center; }
+  .p-review { grid-template-columns: 1fr; }
+  .p-review__left { border-right: none; border-bottom: 1px solid var(--c-border); padding: 40px 20px; }
+  .p-review__list { padding: 20px; }
+  .p-review__item { grid-template-columns: 80px 1fr; }
+  .p-review__pr { display: none; }
+  .p-movie { grid-template-columns: 1fr; height: auto; }
+  .p-movie__panel { height: 280px; }
+  .p-footer__main { grid-template-columns: 1fr; text-align: center; }
+  .p-footer__legal { align-items: center; }
+  .p-flow { padding: 60px 20px; }
+  .p-flow__steps { flex-direction: column; gap: 36px; }
+  .p-flow__steps::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ━━━ ANNOUNCEMENT BAR ━━━ -->
+<div class="p-announcement-bar">
+  <div class="p-announcement-bar__text">
+    <span class="p-announcement-bar__label">新たな出会いや環境で頑張るあなたを支える</span>
+    <span class="p-announcement-bar__title">BRANDNAME Off Week 開催中！</span>
+  </div>
+  <div class="p-announcement-bar__badge">15%OFF</div>
+  <div class="p-announcement-bar__date">3/22 SUN<br>23:59まで</div>
+</div>
+
+<!-- ━━━ HEADER ━━━ -->
+<header class="p-header is-hero-mode" id="main-header">
+  <a class="p-header__logo" href="#">BRANDNAME</a>
+  <nav class="p-nav">
+    <a class="p-nav__link" href="#">Home</a>
+    <span class="p-nav__sep"></span>
+    <a class="p-nav__link" href="#">Product</a>
+    <a class="p-nav__link" href="#">Brand Story</a>
+    <a class="p-nav__link" href="#">Review</a>
+    <a class="p-nav__link" href="#">FAQ</a>
+    <span class="p-nav__sep"></span>
+    <span class="p-header__cart">Cart (0)</span>
+  </nav>
+</header>
+
+<!-- ━━━ HERO ━━━ -->
+<section class="p-hero" id="hero">
+  <div class="p-hero__bg"></div>
+  <div class="p-hero__product"></div>
+  <div class="p-hero__overlay"></div>
+  <div class="p-hero__placeholder-note">★ 背景動画 or 商品写真を配置 ★</div>
+
+  <div class="p-hero__brand">
+    <div class="p-hero__brand-name">BRANDNAME</div>
+  </div>
+
+  <div class="p-hero__copy">
+    <p class="p-hero__copy-jp">
+      身も心もゆるまる、<br>わたしが選んだあたらしい居場所。
+    </p>
+    <p class="p-hero__copy-en">Brandnew Cushion Sofa</p>
+  </div>
+  <a href="#product" class="p-hero__cta">商品を詳しくみる &nbsp;›</a>
+</section>
+
+<!-- ━━━ COLOR SLIDER（Splide） ━━━ -->
+<section class="p-color-slider" id="color-slider">
+  <div class="p-color-slider__bg"></div>
+  <div id="splide-colors" class="splide p-color-slider__splide" aria-label="カラーバリエーション">
+    <div class="splide__track">
+      <ul class="splide__list">
+        <li class="splide__slide p-color-slider__item">
+          <div class="p-color-slider__blob blob--ivory"></div>
+          <span class="p-color-slider__label">Color</span>
+          <span class="p-color-slider__name">Ivory</span>
+          <div class="p-color-slider__price">
+            <div class="p-color-slider__price-orig">¥32,000</div>
+            <div class="p-color-slider__price-sale">¥27,200</div>
+          </div>
+        </li>
+        <li class="splide__slide p-color-slider__item">
+          <div class="p-color-slider__blob blob--terracotta"></div>
+          <span class="p-color-slider__label">Color</span>
+          <span class="p-color-slider__name">Terracotta</span>
+          <div class="p-color-slider__price">
+            <div class="p-color-slider__price-orig">¥32,000</div>
+            <div class="p-color-slider__price-sale">¥27,200</div>
+          </div>
+        </li>
+        <li class="splide__slide p-color-slider__item">
+          <div class="p-color-slider__blob blob--green"></div>
+          <span class="p-color-slider__label">Color</span>
+          <span class="p-color-slider__name">Moss Green</span>
+          <div class="p-color-slider__price">
+            <div class="p-color-slider__price-orig">¥32,000</div>
+            <div class="p-color-slider__price-sale">¥27,200</div>
+          </div>
+        </li>
+        <li class="splide__slide p-color-slider__item">
+          <div class="p-color-slider__blob blob--blue"></div>
+          <span class="p-color-slider__label">Color</span>
+          <span class="p-color-slider__name">Slate Blue</span>
+          <div class="p-color-slider__price">
+            <div class="p-color-slider__price-orig">¥32,000</div>
+            <div class="p-color-slider__price-sale">¥27,200</div>
+          </div>
+        </li>
+        <li class="splide__slide p-color-slider__item">
+          <div class="p-color-slider__blob blob--sand"></div>
+          <span class="p-color-slider__label">Color</span>
+          <span class="p-color-slider__name">Sand Beige</span>
+          <div class="p-color-slider__price">
+            <div class="p-color-slider__price-orig">¥32,000</div>
+            <div class="p-color-slider__price-sale">¥27,200</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ BRAND STORY ━━━ -->
+<section class="p-brand-story" id="brand-story">
+  <div class="p-brand-story__image">
+    <div class="p-brand-story__img-mock"></div>
+    <div class="p-brand-story__img-note">★ ブランドイメージ写真を配置 ★</div>
+    <div class="p-brand-story__polaroid">
+      <div class="p-brand-story__polaroid-img"></div>
+    </div>
+  </div>
+  <div class="p-brand-story__content">
+    <p class="p-section-label js-fade">Brand Story</p>
+    <h2 class="p-brand-story__headline js-fade delay-1">
+      身も心もゆるまる、<br>わたしが選んだ<br>あたらしい居場所。
+    </h2>
+    <p class="p-brand-story__body js-fade delay-2">
+      日常の中でつい後回しにしてしまう、<br>
+      ありのままの「わたし」。
+    </p>
+    <p class="p-brand-story__body js-fade delay-2">
+      その時間をそっと思い出させてくれるのが、<strong>BRANDNAME</strong>。
+    </p>
+    <p class="p-brand-story__body js-fade delay-3">
+      思わずふれたくなるようなもっちり感で、身も心も包み込みます。<br>
+      また、枠にとらわれない自由な使い方で、<br>
+      あなたらしい豊かな休息を過ごしていただけます。
+    </p>
+  </div>
+</section>
+
+<!-- ━━━ PRODUCT POINTS ━━━ -->
+<section class="p-product" id="product">
+  <div class="p-product__intro">
+    <p class="p-section-label js-fade">Product</p>
+    <h2 class="p-product__headline js-fade delay-1">
+      この上ないもっちり感で<br>
+      身も心も包み込む<br>
+      あたらしいクッションソファ
+    </h2>
+    <p class="p-product__sub js-fade delay-2">
+      思わずふれたくなるようなもっちり感で、身も心も包み込みます。<br>
+      また、枠にとらわれない自由な使い方で、あなたらしい豊かな休息を過ごしていただけます。
+    </p>
+  </div>
+
+  <!-- POINT 01 -->
+  <div class="p-point">
+    <div class="p-point__left js-fade">
+      <p class="p-point__vertical">からだを預けたり、<br>座って映画を見たり。<br>どんな休み方にも<br>合わせてくれます。</p>
+      <p class="p-point__body">
+        1メートルのおとなサイズだから、<br>
+        全身をゆったりと預けたり、<br>
+        座って読書したり、枕にしたり。<br>
+        あなたの今の気分に合わせて、休み方を選べます。
+      </p>
+      <a href="#" class="p-point__cta">使い方を見る &nbsp;›</a>
+    </div>
+    <div class="p-point__image js-fade delay-1">
+      <div class="p-point__img-mock p-point__img-mock--1">★ 商品写真</div>
+    </div>
+    <div class="p-point__right js-fade delay-2">
+      <div class="p-point__badge">
+        <p class="p-point__badge-num">( Point.01 )</p>
+        <p class="p-point__badge-en">Sink in, sit back for a movie—<br>it adapts to any way you relax.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POINT 02 -->
+  <div class="p-point p-point--reverse">
+    <div class="p-point__left js-fade">
+      <div class="p-point__badge">
+        <p class="p-point__badge-num">( Point.02 )</p>
+        <p class="p-point__badge-en">Carry it anywhere—<br>your hideaway moves with you.</p>
+      </div>
+    </div>
+    <div class="p-point__image js-fade delay-1">
+      <div class="p-point__img-mock p-point__img-mock--2">★ 商品写真</div>
+    </div>
+    <div class="p-point__right js-fade delay-2">
+      <p class="p-point__vertical">ひとりの場所が、<br>くつろぎ空間に。</p>
+      <p class="p-point__body">
+        全身を預けられる大きさでも、<br>
+        1人で持ち運べる軽さ。<br>
+        ご自宅のお気に入りの場所に置くだけで<br>
+        リラックスできる、あなただけの居場所になります。
+      </p>
+    </div>
+  </div>
+
+  <!-- POINT 03 -->
+  <div class="p-point">
+    <div class="p-point__left js-fade">
+      <p class="p-point__vertical">インテリアに<br>なじむ、<br>やわらかな<br>フォルム。</p>
+      <p class="p-point__body">
+        やわらかな曲線と落ち着いたカラーが、<br>
+        空間にそっと溶け込みます。<br>
+        どんなお部屋にも、<br>自然に馴染む存在感。
+      </p>
+    </div>
+    <div class="p-point__image js-fade delay-1">
+      <div class="p-point__img-mock p-point__img-mock--3">★ 商品写真</div>
+    </div>
+    <div class="p-point__right js-fade delay-2">
+      <div class="p-point__badge">
+        <p class="p-point__badge-num">( Point.03 )</p>
+        <p class="p-point__badge-en">Its soft curves and calm colors<br>blend naturally into your space.</p>
+      </div>
+      <a href="#" class="p-point__cta" style="margin-top:28px;">商品を詳しく見る &nbsp;›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ FLOW ━━━ -->
+<section class="p-flow">
+  <h2 class="p-flow__title js-fade">ご利用の流れ</h2>
+  <div class="p-flow__steps">
+    <div class="p-flow__step js-fade">
+      <div class="p-flow__dot">1</div>
+      <p class="p-flow__step-title">カラーを選ぶ</p>
+      <p class="p-flow__step-sub">5色のカラーから<br>お気に入りをお選びください</p>
+    </div>
+    <div class="p-flow__step js-fade delay-1">
+      <div class="p-flow__dot">2</div>
+      <p class="p-flow__step-title">カートに入れる</p>
+      <p class="p-flow__step-sub">ご希望の数量を<br>カートに追加してください</p>
+    </div>
+    <div class="p-flow__step js-fade delay-2">
+      <div class="p-flow__dot">3</div>
+      <p class="p-flow__step-title">ご注文・お支払い</p>
+      <p class="p-flow__step-sub">各種決済方法に<br>対応しております</p>
+    </div>
+    <div class="p-flow__step js-fade delay-3">
+      <div class="p-flow__dot">4</div>
+      <p class="p-flow__step-title">お届け</p>
+      <p class="p-flow__step-sub">ご注文から3〜5営業日以内に<br>発送いたします</p>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ COLOR FULLSCREEN ━━━ -->
+<section class="p-color-full" id="color-full">
+  <div class="p-color-full__bg" id="color-full-bg"></div>
+  <div class="p-color-full__product c--terracotta" id="color-full-product"></div>
+  <div class="p-color-full__ui">
+    <p class="p-color-full__label">Color</p>
+    <div class="p-color-full__dots">
+      <button class="p-color-full__dot dot--terracotta is-active" data-color="terracotta" aria-label="Terracotta"></button>
+      <button class="p-color-full__dot dot--green"      data-color="green"      aria-label="Moss Green"></button>
+      <button class="p-color-full__dot dot--sand"       data-color="sand"       aria-label="Sand Beige"></button>
+      <button class="p-color-full__dot dot--blue"       data-color="blue"       aria-label="Slate Blue"></button>
+      <button class="p-color-full__dot dot--ivory"      data-color="ivory"      aria-label="Ivory"></button>
+    </div>
+  </div>
+  <!-- マーキー（loop-text: 実取得値） -->
+  <div class="p-marquee">
+    <div class="p-marquee__track">
+      <span>BRANDNAME CUSHION</span>
+      <span>BRANDNAME CUSHION</span>
+      <span>BRANDNAME CUSHION</span>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ REVIEW ━━━ -->
+<section class="p-review" id="review">
+  <div class="p-review__left">
+    <p class="p-review__vertical js-fade">みなさまの、<br>素敵なくつろぎ時間を<br>ご紹介いたします。</p>
+  </div>
+  <div class="p-review__list">
+    <div class="p-review__item js-fade">
+      <div class="p-review__thumb">
+        <div class="p-review__thumb-img p-review__thumb-img--1">Photo</div>
+      </div>
+      <div>
+        <div class="p-review__stars">★★★★★</div>
+        <p class="p-review__title">リビングの主役になりました！</p>
+        <p class="p-review__body">大人っぽいカラーと愛着が湧くフォルムが特徴のBRANDNAME。届いてすぐリビングに馴染みました！お気に入りは、浅めに座って体を預けながら、こたつでの映画鑑賞。いつものリラックス時間がより上質なものになりました。</p>
+        <div class="p-review__meta">おむぎはん <span class="p-review__meta-sep">|</span> 2025.12.16</div>
+      </div>
+      <span class="p-review__pr">PR</span>
+    </div>
+    <div class="p-review__item js-fade delay-1">
+      <div class="p-review__thumb">
+        <div class="p-review__thumb-img p-review__thumb-img--2">Photo</div>
+      </div>
+      <div>
+        <div class="p-review__stars">★★★★★</div>
+        <p class="p-review__title">ソファーよりくつろげる癒し時間！</p>
+        <p class="p-review__body">わが家のくつろぎタイムに寄り添ってくれるBRANDNAME。わが家は「あんぱんちゃん」と子どもが名前をつけました。笑　ちょっと本を読みたいとき、疲れてのんびりしたいとき、ソファーよりくつろげて、新たな癒し時間を楽しんでいます！</p>
+        <div class="p-review__meta">ふくろう <span class="p-review__meta-sep">|</span> 2025.12.03</div>
+      </div>
+      <span class="p-review__pr">PR</span>
+    </div>
+    <div class="p-review__item js-fade delay-2">
+      <div class="p-review__thumb">
+        <div class="p-review__thumb-img p-review__thumb-img--3">Photo</div>
+      </div>
+      <div>
+        <div class="p-review__stars">★★★★★</div>
+        <p class="p-review__title">インテリアに馴染みやすいカラー</p>
+        <p class="p-review__body">ありそうでなかったおしゃれなクッション！インテリアに馴染みやすいカラーと丸いフォルムがとても可愛くて、一気に部屋がおしゃれになりました！子どもたちも気に入って毎日座っています。癒しアイテムとしてかなりオススメです！</p>
+        <div class="p-review__meta">もちこ <span class="p-review__meta-sep">|</span> 2025.12.03</div>
+      </div>
+      <span class="p-review__pr">PR</span>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ BRAND MOVIE PANELS ━━━ -->
+<section class="p-movie">
+  <div class="p-movie__panel">
+    <div class="p-movie__panel-bg p-movie__panel-bg--1"></div>
+    <div class="p-movie__panel-overlay">
+      <p class="p-movie__caption">あたらしい居場所を、<br>あなたに。</p>
+    </div>
+  </div>
+  <div class="p-movie__panel">
+    <div class="p-movie__panel-bg p-movie__panel-bg--2"></div>
+    <div class="p-movie__panel-overlay p-movie__panel-overlay--center">
+      <div class="p-movie__play"></div>
+      <a href="#" class="p-movie__btn">ブランドムービーを見る &nbsp;›</a>
+    </div>
+  </div>
+  <div class="p-movie__panel">
+    <div class="p-movie__panel-bg p-movie__panel-bg--3"></div>
+    <div class="p-movie__panel-overlay">
+      <p class="p-movie__caption">身も心も<br>ゆるまる時間。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ FOOTER ━━━ -->
+<footer>
+  <div class="p-footer__story js-fade">
+    <h2 class="p-footer__headline">
+      身も心もゆるまる、<br>
+      わたしが選んだあたらしい居場所。
+    </h2>
+    <p class="p-footer__sub">
+      BRANDNAME gently returns you to your truest self,<br>
+      embracing body and mind in soft, plush ease.
+    </p>
+    <div class="p-footer__colors">
+      <div class="p-footer__color-blob" style="background:radial-gradient(ellipse at 38% 32%,#f5f0e8,#e0d5c0,#b8a888)"></div>
+      <div class="p-footer__color-blob" style="background:radial-gradient(ellipse at 38% 32%,#98aec2,#6e8ea8,#486880)"></div>
+      <div class="p-footer__color-blob" style="background:radial-gradient(ellipse at 38% 32%,#e88558,#c86030,#8a3818)"></div>
+      <div class="p-footer__color-blob" style="background:radial-gradient(ellipse at 38% 32%,#8aaa78,#5e7848,#3c5028)"></div>
+      <div class="p-footer__color-blob" style="background:radial-gradient(ellipse at 38% 32%,#d4c4a8,#b89e80,#887250)"></div>
+    </div>
+  </div>
+
+  <div class="p-footer__divider">Brandnew Cushion Sofa</div>
+
+  <div class="p-footer__main">
+    <nav class="p-footer__nav">
+      <a href="#">Home</a>
+      <a href="#">Product</a>
+      <a href="#">Brand Story</a>
+      <a href="#">Review</a>
+      <a href="#">FAQ</a>
+    </nav>
+    <div class="p-footer__logo-big">BRNM</div>
+    <div class="p-footer__legal">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">利用規約</a>
+      <a href="#">特定商取引法に基づく表記</a>
+      <a href="#">情報セキュリティ方針</a>
+      <a href="#">運営会社</a>
+    </div>
+  </div>
+
+  <div class="p-footer__bottom">
+    <div class="p-footer__sns">
+      <span class="p-footer__sns-label">SNS：</span>
+      <a class="p-footer__sns-link" href="#" aria-label="Instagram">ig</a>
+      <a class="p-footer__sns-link" href="#" aria-label="X">𝕏</a>
+      <a class="p-footer__sns-link" href="#" aria-label="YouTube">yt</a>
+      <a class="p-footer__sns-link" href="#" aria-label="TikTok">tk</a>
+    </div>
+    <p class="p-footer__copy">© BRANDNAME</p>
+  </div>
+</footer>
+
+<!-- ━━━ Splide JS ━━━ -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+
+<script>
+// ━━━ Splide初期化（参考サイト実使用ライブラリ） ━━━
+new Splide('#splide-colors', {
+  type        : 'loop',
+  perPage     : 3,
+  perMove     : 1,
+  gap         : '4%',
+  pagination  : false,
+  arrows      : false,
+  autoplay    : true,
+  interval    : 3000,
+  // 実取得値：transform 1.75s cubic-bezier(0.83, 0, 0.17, 1)
+  speed       : 1750,
+  easing      : 'cubic-bezier(0.83, 0, 0.17, 1)',
+  breakpoints : {
+    680: { perPage: 1, gap: '8%' },
+    1000: { perPage: 2, gap: '4%' },
+  }
+}).mount();
+
+// ━━━ ヘッダー制御（header-slide-in/out: 実取得値） ━━━
+const header = document.getElementById('main-header');
+const hero   = document.getElementById('hero');
+let lastScroll = 0;
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      header.classList.add('is-hero-mode');
+      header.classList.remove('is-scrolled');
+    } else {
+      header.classList.remove('is-hero-mode');
+      header.classList.add('is-scrolled');
+    }
+  });
+}, { threshold: 0.1 });
+observer.observe(hero);
+
+// ━━━ スクロール出現アニメーション（fadeIn: 実取得値） ━━━
+// is-visible クラス付与パターン（参考サイト実装と同一）
+const fadeEls = document.querySelectorAll('.js-fade');
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('is-visible');
+      fadeObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+fadeEls.forEach(el => fadeObserver.observe(el));
+
+// ━━━ カラー切り替え（フルスクリーンセクション） ━━━
+const colorBgMap = {
+  terracotta: 'linear-gradient(155deg,#8a3818 0%,#c86030 50%,#a04028 100%)',
+  green:      'linear-gradient(155deg,#3c5028 0%,#5e7848 50%,#88aa78 100%)',
+  sand:       'linear-gradient(155deg,#887250 0%,#b89e80 50%,#d4c4a8 100%)',
+  blue:       'linear-gradient(155deg,#486880 0%,#6e8ea8 50%,#98aec2 100%)',
+  ivory:      'linear-gradient(155deg,#b8a888 0%,#e0d5c0 50%,#f5f0e8 100%)',
+};
+const colorFullBg      = document.getElementById('color-full-bg');
+const colorFullProduct = document.getElementById('color-full-product');
+document.querySelectorAll('.p-color-full__dot').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.p-color-full__dot').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    const c = btn.dataset.color;
+    colorFullBg.style.background = colorBgMap[c];
+    colorFullProduct.className = `p-color-full__product c--${c}`;
+  });
+});
+</script>
+</body>
+</html>
